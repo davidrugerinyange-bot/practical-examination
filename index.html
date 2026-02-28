@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Development Practical - RUGERINYANGE David</title>
+  <style>
+    /* ========== TASK 3: CSS STYLING & SPECIFICITY ========== */
+    /* Element selectors */
+    body {
+      background-color: #f0f5f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2c3e50;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    
+    h1 {
+      color: #1e3c72;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+    }
+    
+    p {
+      margin-bottom: 15px;
+    }
+
+    /* ID selector (#mainTitle) - higher specificity */
+    #mainTitle {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 1.8em;
+    }
+
+    /* Class selectors */
+    .menu {
+      background-color: #34495e;
+      padding: 15px;
+      border-radius: 8px;
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    
+    .menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    .highlight {
+      background-color: #fff3cd;
+      padding: 5px 10px;
+      border-left: 4px solid #ffc107;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* Descendant selector (nav ul li) */
+    nav ul li {
+      display: inline;
+      margin: 0 10px;
+    }
+    
+    nav ul li a {
+      color: #ecf0f1;
+      font-size: 1.1em;
+    }
+
+    /* Pseudo-class hover effects */
+    a:hover {
+      color: #f39c12;
+      text-decoration: underline;
+    }
+    
+    .menu a:hover {
+      background-color: #f39c12;
+      color: #2c3e50;
+      transform: translateY(-2px);
+    }
+    
+    /* Styled table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    
+    th {
+      background-color: #3498db;
+      color: white;
+      font-weight: bold;
+    }
+    
+    tr:hover {
+      background-color: #f5f5f5;
+    }
+    
+    /* Styled buttons */
+    button {
+      background-color: #3498db;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      margin: 5px;
+    }
+    
+    button:hover {
+      background-color: #2980b9;
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    }
+    
+    /* Form styling */
+    .contact-form {
+      max-width: 500px;
+      margin: 20px 0;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #3498db;
+      box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    }
+    
+    /* Interactive elements */
+    .demo-section {
+      background-color: white;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .dark-mode {
+      background-color: #2c3e50;
+      color: #ecf0f1;
+    }
+    
+    .dark-mode table,
+    .dark-mode .demo-section,
+    .dark-mode .contact-form {
+      background-color: #34495e;
+      color: #ecf0f1;
+    }
+    
+    figure {
+      margin: 20px 0;
+      text-align: center;
+    }
+    
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    figcaption {
+      font-style: italic;
+      color: #7f8c8d;
+      margin-top: 10px;
+    }
+    
+    video {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+    
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #34495e;
+      color: white;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- TASK 1: HTML Structure & Semantic Layout -->
+  <header>
+    <h1 id="mainTitle">🌐 Web Development Practical – RUGERINYANGE David</h1>
+    <hr> <!-- Horizontal rule -->
+    <nav>
+      <ul class="menu">
+        <li><a href="#home">🏠 Home</a></li>
+        <li><a href="#contact-form">📬 Contact</a></li>
+        <li><a href="#interactive">🎮 Interactive Demo</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TASK 1: Two paragraphs introducing yourself and interest -->
+    <section id="home">
+      <h2 class="highlight">👋 About Me</h2>
+      <p>
+        My name is <strong>RUGERINYANGE David</strong> and my email is 
+        <strong>davidrugerinyange@gmail.com</strong>. I'm a passionate web developer 
+        with a keen interest in creating beautiful, functional websites that provide 
+        excellent user experiences.
+      </p>
+      <!-- <br> for line break -->
+      <p>
+        I discovered my passion for web development while studying computer science.<br>
+        The ability to bring ideas to life through code fascinates me, and I'm constantly 
+        learning new technologies to improve my skills.
+      </p>
+      <hr> <!-- Another horizontal rule -->
+    </section>
+
+    <!-- TASK 2: Lists, Tables & Media -->
+    <article>
+      <h2 class="highlight">📚 Learning Progress</h2>
+      
+      <!-- Unordered list: 3 favorite websites -->
+      <h3>🌟 My Favorite Websites</h3>
+      <ul>
+        <li><a href="https://developer.mozilla.org/" target="_blank">MDN Web Docs</a></li>
+        <li><a href="https://stackoverflow.com/" target="_blank">Stack Overflow</a></li>
+        <li><a href="https://github.com/" target="_blank">GitHub</a></li>
+      </ul>
+      
+      <!-- Ordered list: 5 programming languages -->
+      <h3>💻 Programming Languages I Want to Master</h3>
+      <ol>
+        <li>JavaScript/TypeScript</li>
+        <li>Python</li>
+        <li>Java</li>
+        <li>C++</li>
+        <li>PHP</li>
+      </ol>
+      
+      <!-- Table: 3 columns × 3 rows with thead, tbody -->
+      <h3>📊 Course Progress Table</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Teacher</th>
+            <th>Marks</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HTML & CSS</td>
+            <td>Telesphore UWABERA</td>
+            <td>95%</td>
+          </tr>
+          <tr>
+            <td>JavaScript</td>
+            <td>Telesphore UWABERA</td>
+            <td>88%</td>
+          </tr>
+          <tr>
+            <td>Web Development</td>
+            <td>Telesphore UWABERA</td>
+            <td>92%</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <!-- Media: Image with figure and figcaption -->
+      <h3>🖼️ Web Development Inspiration</h3>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" 
+             alt="Laptop with code on screen" 
+             onerror="this.src='https://via.placeholder.com/600x400?text=Code+Image'">
+        <figcaption>Modern web development setup - coding in action</figcaption>
+      </figure>
+      
+      <!-- Video element with figure and figcaption -->
+      <h3>🎥 Learning Resource</h3>
+      <figure>
+        <video controls width="600">
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <figcaption>Sample video: Nature's beauty inspires clean code</figcaption>
+      </figure>
+    </article>
+
+    <!-- TASK 4: Forms & Validation -->
+    <section id="contact-form">
+      <h2 class="highlight">📝 Contact Form</h2>
+      <div class="contact-form">
+        <form id="myForm" onsubmit="return validateForm(event)">
+          <div class="form-group">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+          </div>
+          
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="davidrugerinyange@gmail.com">
+          </div>
+          
+          <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" placeholder="Your message here..."></textarea>
+          </div>
+          
+          <button type="submit">📨 Submit Form</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TASK 5: JavaScript Interactivity (at least 3 features) -->
+    <section id="interactive" class="demo-section">
+      <h2 class="highlight">🎮 Interactive Demo (TASK 5)</h2>
+      
+      <!-- Feature 1: Button click alert -->
+      <button onclick="showAlert()">🔔 Click for Alert</button>
+      
+      <!-- Feature 2: Change text when button clicked -->
+      <p id="changeableText">This text will change when you click the button below.</p>
+      <button onclick="changeText()">✏️ Change Text</button>
+      
+      <!-- Feature 3: Change background color -->
+      <button onclick="changeBackgroundColor()">🎨 Change Background Color</button>
+      
+      <!-- Feature 4: Display current date and time -->
+      <button onclick="showDateTime()">📅 Show Date & Time</button>
+      <p id="dateTimeDisplay"></p>
+      
+      <!-- Feature 5: Toggle dark/light mode -->
+      <button onclick="toggleDarkMode()">🌓 Toggle Dark/Light Mode</button>
+      
+      <!-- Feature 6: Show/hide a section -->
+      <button onclick="toggleSection()">👁️ Toggle Hidden Section</button>
+      <div id="toggleSection" class="demo-section">
+        <p>This section can be shown or hidden!</p>
+        <p>✨ Magic happens with JavaScript</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 RUGERINYANGE David - davidrugerinyange@gmail.com</p>
+    <p>All tasks completed: HTML5 Semantic, Lists/Media, CSS Styling, Form Validation, JavaScript Interactivity</p>
+  </footer>
+
+  <script>
+    // ========== TASK 4: Form Validation with JavaScript ==========
+    function validateForm(event) {
+      event.preventDefault(); // Prevent form submission
+      
+      // Get form values
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      
+      // Validate fields are not empty
+      if (fullName === '' || email === '' || message === '') {
+        alert('❌ Error: All fields are required!');
+        return false;
+      }
+      
+      // Check email contains @
+      if (!email.includes('@')) {
+        alert('❌ Error: Email must contain @ symbol!');
+        return false;
+      }
+      
+      // Success message
+      alert('✅ Success! Form submitted successfully.\nName: ' + fullName + '\nEmail: ' + email);
+      return true;
+    }
+    
+    // ========== TASK 5: JavaScript Interactivity (6 features implemented) ==========
+    
+    // Feature 1: Button click alert
+    function showAlert() {
+      alert('🔔 Hello! This is an alert from RUGERINYANGE David');
+    }
+    
+    // Feature 2: Change text when button clicked
+    function changeText() {
+      const element = document.getElementById('changeableText');
+      element.innerHTML = '✨ The text has been changed! You clicked the button.';
+      element.style.color = '#e74c3c';
+      element.style.fontWeight = 'bold';
+    }
+    
+    // Feature 3: Change background color using JavaScript
+    function changeBackgroundColor() {
+      document.body.style.backgroundColor = 
+        '#' + Math.floor(Math.random()*16777215).toString(16);
+    }
+    
+    // Feature 4: Display current date and time
+    function showDateTime() {
+      const now = new Date();
+      const dateTimeString = now.toLocaleString('en-US', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('dateTimeDisplay').innerHTML = 
+        '📅 Current date and time: <strong>' + dateTimeString + '</strong>';
+    }
+    
+    // Feature 5: Toggle dark/light mode
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+    
+    // Feature 6: Show/hide a section
+    function toggleSection() {
+      const section = document.getElementById('toggleSection');
+      if (section.style.display === 'none') {
+        section.style.display = 'block';
+      } else {
+        section.style.display = 'none';
+      }
+    }
+    
+    // Additional interactivity: Auto-fill email for demo
+    window.onload = function() {
+      // Pre-fill email field with davidrugerinyange@gmail.com for convenience
+      document.getElementById('email').value = 'davidrugerinyange@gmail.com';
+    };
+  </script>
+  
+  <!-- Demonstration of CSS Selectors & Specificity (commented explanation) 
+       Element selectors: body, h1, p
+       Class selectors: .menu, .highlight
+       ID selector: #mainTitle (highest specificity)
+       Descendant selector: nav ul li
+       Pseudo-class: a:hover, button:hover
+  -->
+</body>
+</html>
